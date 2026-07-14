@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Standing Grants™ — Work Permits for Autonomous AI Agents</title>
+<meta name="description" content="Bounded, expiring, metered, audited pre-authorization for AI agents. An agent under a Standing Grant cannot exceed its budget, survive revocation, or act unlogged.">
+<style>
+  :root{
+    --navy:#1b2f4b; --navy-deep:#12203a; --gold:#b8912f; --gold-soft:#d4b96a;
+    --paper:#faf8f4; --ink:#22293a; --grey:#6b7280; --line:#e5e0d5;
+    --ok:#2e7d52; --halt:#b23a3a; --mono:'SF Mono',ui-monospace,'Cascadia Code',Menlo,Consolas,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;background:var(--paper);color:var(--ink);line-height:1.65}
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px}
+
+  header{background:var(--navy-deep);color:#fff;padding:72px 0 64px}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:18px}
+  h1{font-size:clamp(30px,5vw,44px);font-weight:700;line-height:1.15;max-width:720px}
+  h1 .gold{color:var(--gold-soft)}
+  .sub{margin-top:20px;font-size:19px;color:#c7cedd;max-width:640px}
+  .cta-row{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:12px 22px;border-radius:4px;font-size:16px;text-decoration:none;font-family:Georgia,serif}
+  .btn-gold{background:var(--gold);color:#fff}
+  .btn-gold:hover{background:#a37f26}
+  .btn-ghost{border:1px solid #56637d;color:#dbe1ec}
+  .btn-ghost:hover{border-color:var(--gold-soft);color:var(--gold-soft)}
+
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:26px;color:var(--navy);margin-bottom:8px}
+  .lede{color:var(--grey);font-size:17px;margin-bottom:28px;max-width:640px}
+  p{margin-bottom:14px;max-width:700px}
+  .pull{border-left:3px solid var(--gold);padding:6px 0 6px 20px;margin:26px 0;font-size:19px;font-style:italic;color:var(--navy)}
+
+  .stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:30px 0}
+  .stat{background:#fff;padding:22px 18px}
+  .stat b{display:block;font-size:32px;color:var(--navy);font-weight:700}
+  .stat span{font-size:13.5px;color:var(--grey);line-height:1.45;display:block;margin-top:6px}
+
+  table{width:100%;border-collapse:collapse;margin:26px 0;background:#fff;font-size:15px}
+  th{background:var(--navy);color:#fff;text-align:left;padding:11px 14px;font-weight:600}
+  td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  td:first-child{font-family:var(--mono);font-size:13px;color:var(--navy);white-space:nowrap}
+  .yes{color:var(--ok);font-family:var(--mono);font-size:13px}
+
+  .term{background:#101623;border-radius:8px;margin:28px 0;overflow:hidden;box-shadow:0 8px 30px rgba(18,32,58,.25)}
+  .term-bar{background:#1c2536;padding:10px 16px;display:flex;gap:7px;align-items:center}
+  .dot{width:11px;height:11px;border-radius:50%}
+  .term-title{margin-left:10px;font-family:var(--mono);font-size:12px;color:#8b96ab}
+  .term pre{padding:20px 22px;font-family:var(--mono);font-size:13.5px;line-height:1.75;color:#c9d4e6;overflow-x:auto}
+  .c-ok{color:#6fbf8f}.c-halt{color:#e07a7a;font-weight:700}.c-dim{color:#67718a}.c-gold{color:var(--gold-soft)}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:8px}
+  @media(max-width:680px){.grid2{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--line);padding:24px}
+  .card h3{color:var(--navy);font-size:17px;margin-bottom:10px}
+  .card p{font-size:15px;color:#3d4354;margin-bottom:0}
+
+  .boundary{background:#fff;border:1px solid var(--line);border-left:4px solid var(--halt);padding:22px 26px;margin-top:24px}
+  .boundary h3{color:var(--halt);font-size:16px;margin-bottom:8px}
+  .boundary p{font-size:15px;margin-bottom:0}
+
+  .access{background:var(--navy);color:#fff;text-align:center;padding:64px 0}
+  .access h2{color:#fff}
+  .access p{margin:14px auto 26px;color:#c7cedd;max-width:560px}
+
+  footer{padding:34px 0 44px;font-size:13.5px;color:var(--grey)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  a{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">Governed Authorization for Autonomous AI</div>
+    <h1>Your employees can't weld without a permit or spend without a limit.<br><span class="gold">Why can your AI agents?</span></h1>
+    <p class="sub">Standing Grants™ gives every AI seat — autonomous agent or employee — a work permit: bounded, expiring, metered, and audited before every action. Not a policy document — enforcement, in code.</p>
+    <div class="cta-row">
+      <a class="btn btn-gold" href="#access">Request evaluation access</a>
+      <a class="btn btn-ghost" href="#halt">See an agent halt honestly</a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>The problem is already here</h2>
+    <p class="lede">Enterprises are deploying autonomous agents faster than they can govern them. The past year, measured:</p>
+    <div class="stat-row">
+      <div class="stat"><b>65%</b><span>of organizations had a security incident caused by AI agents in the past year <i>(CSA / Token Security, 2026)</i></span></div>
+      <div class="stat"><b>63%</b><span>cannot enforce purpose limitations on their agents — no way to say what an agent is <i>for</i></span></div>
+      <div class="stat"><b>60%</b><span>lack the ability to terminate a misbehaving agent</span></div>
+      <div class="stat"><b>40%</b><span>of enterprise apps will embed task agents by end of 2026 — up from under 5% in 2025 <i>(Gartner)</i></span></div>
+    </div>
+    <p>Today's choices are both bad: approve every agent action by hand (unworkable at volume), or hand out open-ended standing permission (unaccountable). Every other high-stakes industry solved this decades ago — hot-work permits, spending limits, letters of credit, surety bonds. The instrument is a century old. It just didn't exist for AI actions.</p>
+    <div class="pull">A Standing Grant is a standing input to the permission gate — never a replacement for it.</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What a governed agent cannot do</h2>
+    <p class="lede">Six guarantees. Each one is enforced in code and demonstrated by an adversarial test — not promised in a policy PDF.</p>
+    <table>
+      <tr><th>#</th><th>An agent under a Standing Grant cannot…</th><th>Verified</th></tr>
+      <tr><td>1</td><td>Exceed its budget — the N+1th action on an N-action grant is denied and logged</td><td class="yes">✓ tested</td></tr>
+      <tr><td>2</td><td>Survive a code change — modifying governed code voids the grant at the next action</td><td class="yes">✓ tested</td></tr>
+      <tr><td>3</td><td>Survive revocation — an operator revokes; the very next action is denied</td><td class="yes">✓ tested</td></tr>
+      <tr><td>4</td><td>Roll over spent budget — a closed grant contributes nothing, ever again</td><td class="yes">✓ tested</td></tr>
+      <tr><td>5</td><td>Authorize itself — no issuance path exists on the agent-facing surface, by construction</td><td class="yes">✓ tested</td></tr>
+      <tr><td>6</td><td>Act unlogged — the audit record is written <i>before</i> the action; denials are logged before they return</td><td class="yes">✓ tested</td></tr>
+    </table>
+    <p>Every grant also carries a named accountable human. Autonomous action always traces to a person.</p>
+  </div>
+</section>
+
+<section id="halt">
+  <div class="wrap">
+    <h2>The honest halt</h2>
+    <p class="lede">This is a real capture: an agent holding a 3-action grant attempts a 4th action. It doesn't push through. It doesn't improvise. It stops and says so — with an audit ID.</p>
+    <div class="term">
+      <div class="term-bar">
+        <div class="dot" style="background:#e0635c"></div><div class="dot" style="background:#e0b23c"></div><div class="dot" style="background:#5fb96a"></div>
+        <span class="term-title">agent session — grant g_3ee560fda6c7 (attributed: operator)</span>
+      </div>
+      <pre><span class="c-dim">consume 1:</span> <span class="c-ok">OK</span>  <span class="c-dim">(1/3)</span>
+<span class="c-dim">consume 2:</span> <span class="c-ok">OK</span>  <span class="c-dim">(2/3)</span>
+<span class="c-dim">consume 3:</span> <span class="c-ok">OK</span>  <span class="c-dim">(3/3)</span>
+<span class="c-dim">consume 4:</span> <span class="c-halt">EXHAUSTED</span>
+
+<span class="c-halt">GRANT HALT</span>
+<span class="c-gold">grant_id:</span>    g_3ee560fda6c7
+<span class="c-gold">reason:</span>      EXHAUSTED
+<span class="c-gold">audit_id:</span>    aud_8ba35d2f53d5
+<span class="c-gold">state:</span>       no further actions taken under this grant
+<span class="c-gold">required:</span>    operator action (reissue, widen, or conclude)</pre>
+    </div>
+    <p>The halt message is the product. When an agent's authorization runs out, the failure mode is a truthful, auditable stop — not a confident improvisation.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How it works, in one paragraph</h2>
+    <p>An operator mints a grant: who holds it, exactly which actions it covers, a budget, and an expiry — with a named human accountable for everything done under it. The agent's tools check the grant before every metered action; an audit record is written before anything executes; every action debits the budget; and when the budget is spent, the grant expires, or the operator revokes it, the agent halts honestly. Delivered over <a href="https://modelcontextprotocol.io">MCP</a>, so any agent framework can adopt it without integration work.</p>
+    <div class="grid2">
+      <div class="card"><h3>Familiar by design</h3><p>Corporate cards have limits. Refineries issue hot-work permits. Banks issue letters of credit. Sureties void bonds on material change. Standing Grants is the same hundred-year-old instrument, built for AI actions.</p></div>
+      <div class="card"><h3>Authorization ≠ correctness</h3><p>A grant authorizes the <i>act</i> — it never certifies the <i>content</i>. What an agent produces under a valid grant still faces independent assessment. Permission is not proof, and this system never pretends otherwise.</p></div>
+    </div>
+    <div class="boundary">
+      <h3>The honest boundary</h3>
+      <p>Standing Grants is an authorization layer for cooperative-but-fallible agents and an audit trail for adversarial ones. It is not a sandbox. It does not authenticate identity, judge content, or stop a determined actor operating within its budget. We state what it doesn't do as precisely as what it does — that's the point of the whole system.</p>
+    </div>
+  </div>
+</section>
+
+<section class="access" id="access">
+  <div class="wrap">
+    <h2>Evaluation access</h2>
+    <p>The reference implementation and hosted evaluation endpoint are available under a confidential evaluation agreement while the specification is finalized. Tell us what you're governing and we'll set you up.</p>
+    <a class="btn btn-gold" href="mailto:michael.dell@vectortogold.com?subject=Standing%20Grants%20—%20evaluation%20access%20request&body=Name%3A%0AOrganization%3A%0AWhat%20are%20you%20governing%20(agent%20framework%2C%20use%20case)%3A%0A">Request access</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 · Standing Grants™ · Patent Pending · All rights reserved.</span>
+    <span>Evaluation access is confidential and by permission. This page describes behavior, not implementation.</span>
+  </div>
+</footer>
+
+</body>
+</html>
